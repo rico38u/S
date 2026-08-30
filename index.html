@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Hub — كل عالمك الرقمي في مكان واحد</title>
+<meta name="description" content="Nova Hub: منصة واحدة تجمع الفيد، الفيديو، الموسيقى، التسوق والألعاب بتصميم زجاجي فريق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+<div class="glow glow-c"></div>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark"><i data-lucide="orbit"></i></div>
+    <span class="brand-name">Nova<em>Hub</em></span>
+  </div>
+
+  <nav class="nav" id="mainNav">
+    <button class="nav-item is-active" data-section="pulse" data-sound="soft">
+      <i data-lucide="waves"></i><span>Pulse</span><small>الفيد الاجتماعي</small>
+    </button>
+    <button class="nav-item" data-section="stream" data-sound="soft">
+      <i data-lucide="clapperboard"></i><span>Stream</span><small>فيديوهات وشورتس</small>
+    </button>
+    <button class="nav-item" data-section="sound" data-sound="soft">
+      <i data-lucide="audio-lines"></i><span>Sound</span><small>الموسيقى</small>
+    </button>
+    <button class="nav-item" data-section="market" data-sound="soft">
+      <i data-lucide="shopping-bag"></i><span>Market</span><small>المتجر</small>
+    </button>
+    <button class="nav-item" data-section="arcade" data-sound="soft">
+      <i data-lucide="gamepad-2"></i><span>Arcade</span><small>الألعاب</small>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="icon-btn" id="muteToggle" data-sound="tick" title="كتم/تشغيل صوت الأزرار">
+      <i data-lucide="volume-2"></i>
+    </button>
+    <button class="icon-btn" id="themeToggle" data-sound="tick" title="تبديل السطوع">
+      <i data-lucide="moon-star"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar">
+  <button class="icon-btn only-mobile" id="menuToggle" data-sound="tick"><i data-lucide="menu"></i></button>
+
+  <div class="search-glass">
+    <i data-lucide="search"></i>
+    <input type="text" placeholder="ابحث في نوفا هَب…">
+  </div>
+
+  <div class="topbar-actions">
+    <button class="icon-btn has-dot" data-sound="tick" title="الإشعارات"><i data-lucide="bell"></i></button>
+    <button class="icon-btn" data-sound="tick" title="الرسائل"><i data-lucide="message-circle"></i></button>
+    <button class="avatar-btn" data-sound="tick" title="حسابي">
+      <span class="avatar-ring"><i data-lucide="user-round"></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main" id="main">
+
+  <!-- ---------- PULSE (Feed) ---------- -->
+  <section class="view is-active" id="view-pulse">
+    <div class="view-head">
+      <h1>Pulse</h1>
+      <p>كل اللي يصير حواليك، بلمحة وحدة</p>
+    </div>
+
+    <div class="stories-rail" id="storiesRail"></div>
+
+    <div class="pulse-grid">
+      <div class="composer glass">
+        <span class="avatar-ring sm"><i data-lucide="user-round"></i></span>
+        <div class="composer-body">
+          <input type="text" placeholder="بماذا تفكر الآن؟">
+          <div class="composer-tools">
+            <button data-sound="tick"><i data-lucide="image"></i> صورة</button>
+            <button data-sound="tick"><i data-lucide="clapperboard"></i> فيديو</button>
+            <button data-sound="tick"><i data-lucide="smile"></i> شعور</button>
+            <button class="post-btn" data-sound="pop">نشر</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed" id="feedList"></div>
+    </div>
+
+    <aside class="pulse-side">
+      <div class="glass side-card">
+        <h3>الأكثر تداولاً</h3>
+        <ul class="trend-list" id="trendList"></ul>
+      </div>
+      <div class="glass side-card">
+        <h3>أشخاص قد تعرفهم</h3>
+        <ul class="suggest-list" id="suggestList"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- STREAM (Video) ---------- -->
+  <section class="view" id="view-stream">
+    <div class="view-head">
+      <h1>Stream</h1>
+      <p>فيديوهات طويلة وقصيرة، بمكان واحد</p>
+    </div>
+
+    <div class="chip-row" id="streamChips"></div>
+
+    <div class="stream-layout">
+      <div class="video-grid" id="videoGrid"></div>
+
+      <div class="shorts-rail glass">
+        <div class="shorts-head"><i data-lucide="zap"></i> شورتس</div>
+        <div class="shorts-list" id="shortsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- SOUND (Music) ---------- -->
+  <section class="view" id="view-sound">
+    <div class="view-head">
+      <h1>Sound</h1>
+      <p>الأغاني اللي تناسب لحظتك</p>
+    </div>
+
+    <div class="sound-layout">
+      <div class="playlists glass">
+        <h3>قوائمك</h3>
+        <ul class="playlist-list" id="playlistList"></ul>
+      </div>
+
+      <div class="sound-main">
+        <div class="hero-playlist glass" id="heroPlaylist"></div>
+        <div class="track-table glass">
+          <div class="track-row track-row-head">
+            <span>#</span><span>الأغنية</span><span>الألبوم</span><span><i data-lucide="clock"></i></span>
+          </div>
+          <div id="trackTableBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="now-playing glass" id="nowPlaying">
+      <div class="np-track">
+        <div class="np-art"><i data-lucide="disc-3" class="spin-slow"></i></div>
+        <div>
+          <strong id="npTitle">اختر أغنية للتشغيل</strong>
+          <small id="npArtist">—</small>
+        </div>
+      </div>
+      <div class="np-controls">
+        <button data-sound="tick"><i data-lucide="shuffle"></i></button>
+        <button data-sound="tick"><i data-lucide="skip-back"></i></button>
+        <button class="play-btn" id="playBtn" data-sound="pop"><i data-lucide="play"></i></button>
+        <button data-sound="tick"><i data-lucide="skip-forward"></i></button>
+        <button data-sound="tick"><i data-lucide="repeat"></i></button>
+      </div>
+      <div class="np-progress">
+        <span>0:00</span>
+        <div class="bar"><span class="bar-fill" id="npFill"></span></div>
+        <span>3:24</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- MARKET (Shopping) ---------- -->
+  <section class="view" id="view-market">
+    <div class="view-head">
+      <h1>Market</h1>
+      <p>كل ما تحتاجه، بضغطة زر</p>
+    </div>
+
+    <div class="chip-row" id="marketChips"></div>
+
+    <div class="market-layout">
+      <div class="product-grid" id="productGrid"></div>
+
+      <aside class="cart glass">
+        <h3><i data-lucide="shopping-cart"></i> سلتك</h3>
+        <div class="cart-items" id="cartItems">
+          <p class="empty-hint">سلتك فاضية، ضيف منتج من القائمة</p>
+        </div>
+        <div class="cart-total">
+          <span>الإجمالي</span>
+          <strong id="cartTotal">0 ر.س</strong>
+        </div>
+        <button class="checkout-btn" data-sound="pop">إتمام الطلب</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ---------- ARCADE (Games) ---------- -->
+  <section class="view" id="view-arcade">
+    <div class="view-head">
+      <h1>Arcade</h1>
+      <p>مكتبتك، ومتجر ألعاب جديد كل يوم</p>
+    </div>
+
+    <div class="arcade-hero glass" id="arcadeHero"></div>
+
+    <h3 class="sub-title">مكتبتي</h3>
+    <div class="library-grid" id="libraryGrid"></div>
+
+    <h3 class="sub-title">عروض المتجر</h3>
+    <div class="deals-row" id="dealsRow"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/sound.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
